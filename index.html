@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FloodGuard | Flood Monitoring System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🌊</div>
+            <div>
+                <h2>FloodGuard</h2>
+                <p>Smart Monitoring</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#monitoring" class="nav-link">◉ Live Monitoring</a>
+            <a href="#history" class="nav-link">◷ Alert History</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="connection-dot" id="connectionDot"></span>
+            <span id="connectionText">Demo mode</span>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <h1>Flood Monitoring Dashboard</h1>
+                <p>Welcome to FloodGuard System</p>
+            </div>
+
+            <div class="date-box">
+                <span id="currentDate">--</span>
+                <strong id="currentTime">--:--:--</strong>
+            </div>
+
+        </header>
+
+        <!-- WELCOME CARD -->
+        <section class="welcome-card">
+
+            <div>
+                <p class="eyebrow">FLOOD ALERT SYSTEM</p>
+
+                <h2>Monitor Your Environment</h2>
+
+                <p>
+                    Real-time water level, temperature and humidity monitoring.
+                </p>
+
+                <!-- FCM NOTIFICATION BUTTON -->
+                <div class="notification-control">
+
+                    <button id="enableNotifications" type="button">
+                        🔔 Enable Notifications
+                    </button>
+
+                    <p id="notificationMessage">
+                        Enable notifications to receive flood alerts.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="welcome-icon">🌧️</div>
+
+        </section>
+
+        <!-- FLOOD STATUS -->
+        <section class="status-section">
+
+            <div>
+                <h2>Current Flood Status</h2>
+                <p>Latest system condition</p>
+            </div>
+
+            <div class="status-badge normal" id="floodStatus">
+                NORMAL
+            </div>
+
+        </section>
+
+        <!-- SENSOR CARDS -->
+        <section class="cards-grid" id="monitoring">
+
+            <!-- WATER LEVEL -->
+            <div class="metric-card">
+
+                <div class="metric-top">
+                    <span>🌊</span>
+                    <span class="metric-label">WATER LEVEL</span>
+                </div>
+
+                <h2>
+                    <span id="waterLevel">--</span>
+                    <small>cm</small>
+                </h2>
+
+                <p>Water level sensor (HC-SR04)</p>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="waterProgress"></div>
+                </div>
+
+                <div class="metric-footer">
+                    <span>0 cm</span>
+                    <span>100 cm</span>
+                </div>
+
+            </div>
+
+            <!-- TEMPERATURE -->
+            <div class="metric-card">
+
+                <div class="metric-top">
+                    <span>🌡️</span>
+                    <span class="metric-label">TEMPERATURE</span>
+                </div>
+
+                <h2>
+                    <span id="temperature">--</span>
+                    <small>°C</small>
+                </h2>
+
+                <p>Temperature sensor (DHT22)</p>
+
+                <div class="metric-note">Live sensor reading</div>
+
+            </div>
+
+            <!-- HUMIDITY -->
+            <div class="metric-card">
+
+                <div class="metric-top">
+                    <span>💧</span>
+                    <span class="metric-label">HUMIDITY</span>
+                </div>
+
+                <h2>
+                    <span id="humidity">--</span>
+                    <small>%</small>
+                </h2>
+
+                <p>Humidity sensor (DHT22)</p>
+
+                <div class="progress-track">
+                    <div class="progress-fill humidity-fill" id="humidityProgress"></div>
+                </div>
+
+                <div class="metric-footer">
+                    <span>0%</span>
+                    <span>100%</span>
+                </div>
+
+            </div>
+
+            <!-- SIREN -->
+            <div class="metric-card">
+
+                <div class="metric-top">
+                    <span>🚨</span>
+                    <span class="metric-label">SIREN STATUS</span>
+                </div>
+
+                <h2 id="sirenStatus">--</h2>
+
+                <p>Flood warning siren</p>
+
+                <div class="metric-note" id="sirenDescription">
+                    Waiting for data
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CHART AND THRESHOLD -->
+        <section class="content-grid">
+
+            <div class="panel chart-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h2>Water Level History</h2>
+                        <p>Recent sensor readings</p>
+                    </div>
+
+                    <span class="live-label">● LIVE</span>
+
+                </div>
+
+                <canvas id="waterChart"></canvas>
+
+            </div>
+
+            <!-- FLOOD THRESHOLD -->
+            <div class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h2>Flood Threshold</h2>
+                        <p>Configured warning levels</p>
+                    </div>
+
+                </div>
+
+                <div class="threshold-item">
+                    <span class="threshold-dot green"></span>
+                    <div>
+                        <strong>Normal</strong>
+                        <p>Below 60 cm</p>
+                    </div>
+                </div>
+
+                <div class="threshold-item">
+                    <span class="threshold-dot orange"></span>
+                    <div>
+                        <strong>Warning</strong>
+                        <p>60 cm – below 80 cm</p>
+                    </div>
+                </div>
+
+                <div class="threshold-item">
+                    <span class="threshold-dot red"></span>
+                    <div>
+                        <strong>Danger</strong>
+                        <p>80 cm and above</p>
+                    </div>
+                </div>
+
+                <div class="last-update">
+                    <span>Last updated</span>
+                    <strong id="lastUpdate">Waiting for data</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ALERT HISTORY -->
+        <section class="panel history-panel" id="history">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h2>Alert History</h2>
+                    <p>Flood status changes detected by the system</p>
+                </div>
+
+                <button id="clearHistory" class="clear-button">
+                    Clear history
+                </button>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Water Level</th>
+                            <th>Temperature</th>
+                            <th>Humidity</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTable">
+
+                        <tr>
+                            <td colspan="5" class="empty-row">
+                                No history records yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>© 2026 FloodGuard | Smart Flood Monitoring System</p>
+        </footer>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
