@@ -87,10 +87,10 @@ async function initializeFCM() {
 
         messaging = getMessaging(app);
 
-        await navigator.serviceWorker.register(
-            "/firebase-messaging-sw.js"
-        );
-
+     await navigator.serviceWorker.register(
+    "./firebase-messaging-sw.js",
+    { scope: "./" }
+);
         messagingReady = true;
 
         console.log("FCM initialized successfully.");
