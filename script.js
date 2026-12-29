@@ -88,8 +88,8 @@ async function initializeFCM() {
         messaging = getMessaging(app);
 
         await navigator.serviceWorker.register(
-    "./firebase-messaging-sw.js"
-);
+            "/firebase-messaging-sw.js"
+        );
 
         messagingReady = true;
 
@@ -140,7 +140,8 @@ if (!loginSuccess) {
             alert("Notification permission was not granted.");
             return;
         }
-const registration = await navigator.serviceWorker.register(
+
+       const registration = await navigator.serviceWorker.register(
     "./firebase-messaging-sw.js",
     { scope: "./" }
 );
@@ -601,4 +602,3 @@ function checkFloodNotification(data) {
 
     console.log("FloodGuard notification status:", currentStatus);
 }
-window.checkFloodNotification = checkFloodNotification;
