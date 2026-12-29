@@ -140,8 +140,10 @@ if (!loginSuccess) {
             alert("Notification permission was not granted.");
             return;
         }
-
-        const registration = await navigator.serviceWorker.ready;
+const registration = await navigator.serviceWorker.register(
+    "./firebase-messaging-sw.js",
+    { scope: "./" }
+);
 
         const token = await getToken(messaging, {
             vapidKey: vapidKey,
