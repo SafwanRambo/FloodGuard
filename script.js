@@ -589,21 +589,21 @@ function checkFloodNotification(data) {
     if (currentStatus === "WARNING") {
         new Notification("FloodGuard - WARNING!", {
             body: `Water level has reached ${waterLevel.toFixed(2)} cm. Please stay alert!`,
-            icon: "/favicon.ico"
+            icon: "./favicon.ico"
         });
     }
 
     if (currentStatus === "DANGER") {
         new Notification("FloodGuard - DANGER!", {
             body: `Critical water level: ${waterLevel.toFixed(2)} cm. Take immediate precautions!`,
-            icon: "/favicon.ico"
+            icon: "./favicon.ico"
         });
     }
 
     if (currentStatus === "NORMAL") {
         new Notification("FloodGuard - NORMAL", {
             body: "Water level has returned to normal.",
-            icon: "/favicon.ico"
+            icon: "./favicon.ico"
         });
     }
 
