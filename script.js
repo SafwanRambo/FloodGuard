@@ -141,9 +141,16 @@ if (!loginSuccess) {
             return;
         }
 
-       const registration = await navigator.serviceWorker.register(
+      const swUrl = new URL(
     "./firebase-messaging-sw.js",
-    { scope: "./" }
+    window.location.href
+);
+
+const swScope = new URL("./", window.location.href);
+
+const registration = await navigator.serviceWorker.register(
+    swUrl,
+    { scope: swScope.pathname }
 );
 
         const token = await getToken(messaging, {
